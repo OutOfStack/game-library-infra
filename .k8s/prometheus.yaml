@@ -108,13 +108,12 @@ spec:
               mountPath: /etc/prometheus/
             - name: prometheus-storage-volume
               mountPath: /prometheus
-          # holds off liveness until WAL replay finishes (up to 10 min)
           startupProbe:
             httpGet:
               path: /-/ready
               port: prometheus
             periodSeconds: 10
-            failureThreshold: 60
+            failureThreshold: 18
           livenessProbe:
             httpGet:
               path: /-/healthy
