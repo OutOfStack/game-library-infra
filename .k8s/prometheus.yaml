@@ -108,6 +108,12 @@ spec:
               mountPath: /etc/prometheus/
             - name: prometheus-storage-volume
               mountPath: /prometheus
+          startupProbe:
+            httpGet:
+              path: /-/ready
+              port: prometheus
+            periodSeconds: 10
+            failureThreshold: 18
           livenessProbe:
             httpGet:
               path: /-/healthy
@@ -122,11 +128,11 @@ spec:
             periodSeconds: 5
           resources:
             requests:
-              memory: "64Mi"
+              memory: "128Mi"
               cpu: "100m"
             limits:
-              memory: "128Mi"
-              cpu: "300m"
+              memory: "512Mi"
+              cpu: "500m"
       volumes:
         - name: prometheus-config-volume
           configMap:
