@@ -108,6 +108,13 @@ spec:
               mountPath: /etc/prometheus/
             - name: prometheus-storage-volume
               mountPath: /prometheus
+          # holds off liveness until WAL replay finishes (up to 10 min)
+          startupProbe:
+            httpGet:
+              path: /-/ready
+              port: prometheus
+            periodSeconds: 10
+            failureThreshold: 60
           livenessProbe:
             httpGet:
               path: /-/healthy
@@ -122,11 +129,12 @@ spec:
             periodSeconds: 5
           resources:
             requests:
-              memory: "64Mi"
+              memory: "256Mi"
               cpu: "100m"
             limits:
-              memory: "128Mi"
-              cpu: "300m"
+              # too little memory makes WAL replay thrash and never finish
+              memory: "512Mi"
+              cpu: "1"
       volumes:
         - name: prometheus-config-volume
           configMap:
