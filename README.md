@@ -4,10 +4,12 @@ Infrastructure services for [game-library](https://github.com/OutOfStack/game-li
 
 ## Services
 
+The Kubernetes workflow deploys **Jaeger** for distributed tracing. It no longer deploys Zipkin. Docker Compose still starts both so the local Go example can export traces to each.
+
 | Service | Description |
 |---------|-------------|
-| **Zipkin** | Distributed tracing system |
 | **Jaeger** | Distributed tracing system with native OTLP support |
+| **Zipkin** | Legacy tracing backend for local development |
 | **Graylog** | Log management platform (with MongoDB and OpenSearch) |
 | **Prometheus** | Metrics collection and monitoring |
 | **Grafana** | Metrics visualization and dashboards |
@@ -133,7 +135,7 @@ game-library-infra/
 │   ├── opensearch.yaml   # OpenSearch deployment
 │   ├── jaeger.yaml       # Jaeger deployment
 │   ├── prometheus.yaml   # Prometheus deployment
-│   └── zipkin.yaml       # Zipkin deployment (deprecated)
+│   └── zipkin.yaml       # Legacy manifest excluded from deployment
 ├── example/
 │   ├── main.go           # Application entry point
 │   ├── logger.go         # Zap + Graylog logger setup
