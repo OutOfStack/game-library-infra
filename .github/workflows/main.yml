@@ -36,7 +36,6 @@ jobs:
       - name: Diff changes
         run: |
           kubectl diff -f .k8s/namespace.yaml || true
-          kubectl diff -f .k8s/zipkin.yaml || true
           kubectl diff -f .k8s/prometheus.yaml || true
           kubectl diff -f .k8s/jaeger.yaml || true
           kubectl diff -f .k8s/mongo.yaml || true
@@ -48,7 +47,6 @@ jobs:
       - name: Apply manifests
         run: |
           kubectl apply -f .k8s/namespace.yaml
-          kubectl apply -f .k8s/zipkin.yaml
           kubectl apply -f .k8s/prometheus.yaml
           kubectl apply -f .k8s/jaeger.yaml
           kubectl apply -f .k8s/mongo.yaml
