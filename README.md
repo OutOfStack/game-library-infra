@@ -16,6 +16,8 @@ The Kubernetes workflow deploys **Jaeger** for distributed tracing. It no longer
 
 ## Quick Start with Docker
 
+> **Existing Graylog 7.0 volumes** — Back up MongoDB, OpenSearch and the Graylog journal before starting this stack. Run Graylog 7.1.13 with OpenSearch 2.19.4 first and verify ingestion. Stop Graylog, confirm all indices were created on OpenSearch 2.x, then upgrade OpenSearch to 3.7.0. Wait for green cluster health before starting Graylog 7.2.3. See the [Graylog upgrade guide](https://go2docs.graylog.org/current/upgrading_graylog/upgrading_graylog.html).
+
 ```sh
 # Start all services
 make all

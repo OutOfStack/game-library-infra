@@ -35,6 +35,9 @@ metadata:
     app: opensearch
 spec:
   replicas: 1
+  strategy:
+    # Only one OpenSearch process can hold the data volume lock.
+    type: Recreate
   selector:
     matchLabels:
       app: opensearch
@@ -45,7 +48,7 @@ spec:
     spec:
       containers:
         - name: opensearch
-          image: opensearchproject/opensearch:2.19.4
+          image: opensearchproject/opensearch:3.7.0
           ports:
             - name: http
               containerPort: 9200
